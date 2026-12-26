@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Montserrat Variable";
+  src: url("/fonts/montserrat-latin-wght-normal.woff2")
+    format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.floating {
+  animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes badge-swing {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.badge-swing {
+  animation: badge-swing 6s ease-in-out infinite;
+}
+.badge-hang:hover .badge-swing {
+  animation-play-state: paused;
+}
+
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-cursor {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating,
+  .badge-swing,
+  .animate-cursor {
+    animation: none;
+  }
+}
+
+@theme {
+  --font-sans:
+    "Montserrat Variable", "Montserrat", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bebas Neue", "Syne", sans-serif;
+  --font-heading: "Syne", "Montserrat Variable", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #0a0a0a;
+  --color-darkgray: #121212;
+
+  --color-laravel-primary: #ff2d20;
+  --color-laravel-glow: rgba(255, 45, 32, 0.25);
+  --color-laravel-bg: #180b0b;
+
+  --color-golang-primary: #00add8;
+  --color-golang-glow: rgba(0, 173, 216, 0.25);
+  --color-golang-bg: #05141d;
+
+  --color-javascript-primary: #f7df1e;
+  --color-javascript-glow: rgba(247, 223, 30, 0.25);
+  --color-javascript-bg: #141405;
+}
+
+:root {
+  --background: #0a0a0a;
+  --sec: #a476ff;
+  --white: #ededed;
+  --white-icon: #f3f3f398;
+  --white-icon-tr: #f3f3f310;
+  --container: #121212c0;
+
+  --accent: #a476ff;
+  --bg-base: #0a0a0a;
+  --text-base: #ededed;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  font-family:
+    "Montserrat Variable",
+    "Montserrat",
+    -apple-system,
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+}
+
+*::selection {
+  background-color: var(--sec);
+  color: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--white);
+  font-family:
+    "Montserrat Variable",
+    "Montserrat",
+    -apple-system,
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Shiny gradient animation matching dark-minimal */
+.shiny-sec {
+  background: linear-gradient(135deg, #a476ff 25%, #eee5ff 50%, #a476ff 75%);
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  30%,
+  70% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Continuous Logo Wall Marquee Ticker */
+@keyframes scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: scroll 28s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Scrollbar styles */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 99px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sec);
+}
+
+/* Smooth Hide Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typography Classes */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Subtle Film Grain / Grid Background */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Entrance Animations */
+@keyframes cinematicRise {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes letterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.05);
+  }
+}
+
+.animate-cinematic-rise {
+  animation: cinematicRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
